@@ -7,32 +7,79 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container home-page">
-    <div class="hero-card">
-      <h2 class="tagline">Ikut giveaway,<br>menang, klaim! ✨</h2>
-      <p class="subtitle">Masukkan nama kamu untuk ikut undian. Gratis, tanpa ribet!</p>
+  <div class="container">
+    <!-- Halaman Login -->
+    <div id="login-section" class="auth-card">
+      <h2>Selamat Datang 🎉</h2>
+      <p class="subtitle">Masukkan kode undangan untuk ikut undian</p>
       
-      <div class="input-box">
-        <input type="text" id="name-input" placeholder="Masukkan nama/username kamu..." autocomplete="off">
-        <button id="join-btn" class="primary-btn">Daftar 🎉</button>
-      </div>
+      <input type="text" id="invite-code" placeholder="Masukkan kode undangan..." autocomplete="off">
+      <input type="email" id="user-email" placeholder="Email kamu (opsional untuk tamu)..." autocomplete="off">
+      <button id="join-btn" class="primary-btn">Masuk & Ikut 🚀</button>
       
-      <div id="success-msg" class="success-box hidden">
-        ✅ <strong>Berhasil terdaftar!</strong><br>
-        Nama kamu sudah masuk ke daftar peserta.
-      </div>
-
-      <div class="nav-buttons">
-        <a href="spin.html" class="secondary-btn">🎡 Lihat Roda Putar</a>
-        <button id="clear-btn" class="clear-btn">🗑️ Kosongkan Daftar</button>
-      </div>
+      <div id="auth-status" class="auth-status"></div>
     </div>
 
-    <div class="participants-card">
-      <h3>Daftar Peserta (<span id="total-count">0</span> orang)</h3>
-      <div id="participants-list" class="tags-container"></div>
+    <!-- Halaman Utama -->
+    <div id="dashboard" class="hidden">
+      <div class="user-bar">
+        <span id="user-email-display">Pengguna</span>
+        <span id="user-role" class="role-badge">member</span>
+        <button id="logout-btn" class="logout-btn">Keluar</button>
+      </div>
+
+      <div class="hero-card">
+        <h2 class="tagline">Ikut Giveaway,<br>Menang & Klaim! ✨</h2>
+        <p class="subtitle">Masukkan nama untuk mendaftar sebagai peserta</p>
+        
+        <div class="input-box">
+          <input type="text" id="name-input" placeholder="Masukkan nama kamu..." autocomplete="off">
+          <button id="add-participant-btn" class="primary-btn">Daftar 🎉</button>
+        </div>
+        
+        <div id="success-msg" class="success-box hidden">
+          ✅ <strong>Berhasil terdaftar!</strong> Nama kamu sudah masuk ke daftar
+        </div>
+      </div>
+
+      <div class="participants-card">
+        <h3>Daftar Peserta (<span id="total-count">0</span> orang)</h3>
+        <div id="participants-list" class="tags-container"></div>
+      </div>
+
+      <!-- Panel Admin -->
+      <div class="admin-section hidden" id="admin-controls">
+        <h3>🔧 Panel Admin</h3>
+        <div class="admin-buttons">
+          <a href="spin.html" class="primary-btn">🎡 Buka Roda Putar</a>
+          <button id="create-code-btn" class="secondary-btn">➕ Buat Kode Undangan Baru</button>
+          <button id="clear-btn" class="clear-btn">🗑️ Kosongkan Daftar Peserta</button>
+        </div>
+      </div>
     </div>
   </div>
-  <script src="script.js"></script>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, collection, getDocs, addDoc, deleteDoc, query } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAJIW3dtUnbZDIORoCK2Bx1PqNGG8hCFlU",
+      authDomain: "giveaway-arpi.firebaseapp.com",
+      projectId: "giveaway-arpi",
+      storageBucket: "giveaway-arpi.firebasestorage.app",
+      messagingSenderId: "616878861048",
+      appId: "1:616878861048:web:5c2241d96d7a001dde690d"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    window.$app = { auth, db, getDoc, doc, collection, getDocs, setDoc, addDoc, deleteDoc, query, signInAnonymously, onAuthStateChanged };
+  </script>
+  <script type="module" src="auth.js"></script>
 </body>
 </html>
