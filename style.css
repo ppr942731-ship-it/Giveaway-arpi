@@ -1,0 +1,160 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+:root {
+  --bg: #f8f5eb;
+  --card: #ffffff;
+  --text: #2c2c2c;
+  --accent-yellow: #f9d342;
+  --accent-green: #d4edda;
+  --border: #e0ddd0;
+  --wheel-colors: #f9d342, #f4a261, #e76f51, #2a9d8f, #264653, #8ab17d;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 1.6rem;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.header p {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.wheel-container {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  margin: 0 auto 30px;
+}
+
+#wheel {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  transition: opacity 0.4s ease;
+  background: conic-gradient(var(--wheel-colors));
+}
+
+#wheel.transparent {
+  opacity: 0.3;
+}
+
+.pointer {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 16px solid transparent;
+  border-right: 16px solid transparent;
+  border-top: 30px solid var(--accent-yellow);
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+  z-index: 10;
+}
+
+.spin-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent-yellow);
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  transition: transform 0.2s;
+  z-index: 5;
+}
+
+.spin-button:hover {
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.spin-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.result-box {
+  background: var(--accent-green);
+  border-radius: 16px;
+  padding: 25px;
+  text-align: center;
+  margin-bottom: 30px;
+  animation: popIn 0.5s ease;
+}
+
+.result-box.hidden {
+  display: none;
+}
+
+.winner-name {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin: 12px 0;
+  color: #155724;
+}
+
+.reset-button {
+  padding: 10px 24px;
+  border-radius: 20px;
+  border: none;
+  background: var(--accent-yellow);
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.participants-section h3 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+  color: #444;
+}
+
+.participants-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.participant-tag {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
