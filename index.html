@@ -3,31 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Join & Lucky Spin ✨</title>
+  <title>Giveaway Arpi 🎁</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container">
-    <header class="header">
-      <h1 id="page-title">JOIN & LUCKY SPIN ✨</h1>
-      <p id="prize-display">Hadiah: -</p>
-    </header>
+  <div class="container home-page">
+    <div class="hero-card">
+      <h2 class="tagline">Ikut giveaway,<br>menang, klaim! ✨</h2>
+      <p class="subtitle">Masukkan nama kamu untuk ikut undian. Gratis, tanpa ribet!</p>
+      
+      <div class="input-box">
+        <input type="text" id="name-input" placeholder="Masukkan nama/username kamu..." autocomplete="off">
+        <button id="join-btn" class="primary-btn">Daftar 🎉</button>
+      </div>
+      
+      <div id="success-msg" class="success-box hidden">
+        ✅ <strong>Berhasil terdaftar!</strong><br>
+        Nama kamu sudah masuk ke daftar peserta.
+      </div>
 
-    <div class="wheel-container">
-      <canvas id="wheel"></canvas>
-      <button id="spin-btn" class="spin-button">SPIN 🎡</button>
-      <div class="pointer"></div>
+      <div class="nav-buttons">
+        <a href="spin.html" class="secondary-btn">🎡 Lihat Roda Putar</a>
+        <button id="clear-btn" class="clear-btn">🗑️ Kosongkan Daftar</button>
+      </div>
     </div>
 
-    <div id="result-box" class="result-box hidden">
-      <h2>🎉 Pemenang!</h2>
-      <p id="winner-name" class="winner-name"></p>
-      <button id="reset-btn" class="reset-button">Spin Ulang</button>
-    </div>
-
-    <div class="participants-section">
-      <h3>Daftar Peserta (<span id="count">0</span> orang)</h3>
-      <div id="participants-list" class="participants-list"></div>
+    <div class="participants-card">
+      <h3>Daftar Peserta (<span id="total-count">0</span> orang)</h3>
+      <div id="participants-list" class="tags-container"></div>
     </div>
   </div>
   <script src="script.js"></script>
