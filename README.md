@@ -1,17 +1,21 @@
-# 🎡 Join & Lucky Spin
+# 🎁 Giveaway Arpi
 
-Cukup edit `names.json` untuk menambah/mengganti nama peserta!
-
-## 🚀 Cara Upload ke GitHub + Vercel
-
-1. **Buat repositori baru** di GitHub → upload semua file di atas
-2. **Buka Vercel** → Import repositori kamu
-3. Klik **Deploy** → selesai! 🎉
-4. Setiap kali mau ganti nama: edit `names.json` → commit & push ke GitHub → Vercel otomatis update dalam beberapa detik! ✨
+Website undian dengan roda putar, dibangun pakai Firebase & JavaScript.
 
 ## ✨ Fitur
-- ✅ Daftar nama otomatis dari file JSON
-- ✅ Efek transparan saat roda berhenti
-- ✅ Tampilan pemenang yang jelas
-- ✅ Responsif, bisa dibuka di HP
-- ✅ Ganti nama tanpa menyentuh kode rumit
+- Masuk pakai kode undangan
+- Daftar peserta
+- Roda putar pemenang (khusus Admin/Owner)
+- Buat kode undangan baru (khusus Admin/Owner)
+- Hapus daftar peserta (khusus Admin/Owner)
+
+## 📂 Struktur File
+- `index.html` — Halaman utama
+- `spin.html` — Roda putar
+- `auth.js` — Sistem autentikasi & fungsi
+- `style.css` — Tampilan tema biru-putih
+
+## 🔧 Teknologi
+- Firebase Auth & Firestore
+- Vanilla JavaScript
+- HTML5 & CSS3
