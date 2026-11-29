@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join & Lucky Spin ✨</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 id="page-title">JOIN & LUCKY SPIN ✨</h1>
+      <p id="prize-display">Hadiah: -</p>
+    </header>
+
+    <div class="wheel-container">
+      <canvas id="wheel"></canvas>
+      <button id="spin-btn" class="spin-button">SPIN 🎡</button>
+      <div class="pointer"></div>
+    </div>
+
+    <div id="result-box" class="result-box hidden">
+      <h2>🎉 Pemenang!</h2>
+      <p id="winner-name" class="winner-name"></p>
+      <button id="reset-btn" class="reset-button">Spin Ulang</button>
+    </div>
+
+    <div class="participants-section">
+      <h3>Daftar Peserta (<span id="count">0</span> orang)</h3>
+      <div id="participants-list" class="participants-list"></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
