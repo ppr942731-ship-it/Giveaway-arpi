@@ -3,34 +3,203 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Spin & Win 🎡</title>
+  <title>🎡 Lucky Spin - Giveaway Arpi</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="container">
-    <header class="header">
-      <a href="index.html" class="back-link">← Kembali</a>
-      <h1>JOIN & LUCKY SPIN ✨</h1>
-      <p id="prize-display">Hadiah: VPS DO</p>
-    </header>
-
-    <div class="wheel-container">
-      <canvas id="wheel"></canvas>
-      <button id="spin-btn" class="spin-button">SPIN 🎡</button>
-      <div class="pointer"></div>
+    <div class="header">
+      <a href="index.html" class="back-link">← Kembali ke Beranda</a>
+      <h1>🎡 LUCKY SPIN</h1>
+      <p class="subtitle">Hanya Owner & Admin yang boleh memutar roda ini</p>
     </div>
 
-    <div id="result-box" class="result-box hidden">
-      <h2>🎉 Pemenang!</h2>
-      <p id="winner-name" class="winner-name"></p>
-      <button id="reset-btn" class="reset-button">Spin Ulang</button>
+    <!-- Akses Ditolak -->
+    <div id="access-denied" class="denied-box">
+      <h3>🔒 Akses Terbatas</h3>
+      <p>Maaf, halaman ini hanya bisa diakses oleh Owner dan Admin!</p>
+      <a href="index.html" class="secondary-btn" style="margin-top: 16px;">Kembali ke Beranda</a>
     </div>
 
-    <div class="participants-section">
-      <h3>Daftar Peserta (<span id="count">0</span> orang)</h3>
-      <div id="participants-list" class="participants-list"></div>
+    <!-- Konten Spin -->
+    <div id="spin-content" class="hidden">
+      <div class="wheel-container">
+        <div class="pointer"></div>
+        <canvas id="wheel"></canvas>
+      </div>
+
+      <div class="spin-button-container">
+        <button id="spin-btn" class="spin-button">SPIN 🎡</button>
+      </div>
+
+      <div id="result-box" class="result-box hidden">
+        <h2>🎉 Pemenang!</h2>
+        <p id="winner-name" class="winner-name">-</p>
+        <button id="reset-btn" class="secondary-btn">Spin Ulang</button>
+      </div>
+
+      <div class="participants-card">
+        <h3>Daftar Peserta (<span id="count">0</span> orang)</h3>
+        <div id="participants-list" class="tags-container"></div>
+      </div>
     </div>
   </div>
-  <script src="script.js"></script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, collection, getDocs, query } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAJIW3dtUnbZDIORoCK2Bx1PqNGG8hCFlU",
+      authDomain: "giveaway-arpi.firebaseapp.com",
+      projectId: "giveaway-arpi",
+      storageBucket: "giveaway-arpi.firebasestorage.app",
+      messagingSenderId: "616878861048",
+      appId: "1:616878861048:web:5c2241d96d7a001dde690d"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let isAdmin = false;
+    let names = [];
+    let currentRotation = 0;
+    let isSpinning = false;
+    const wheel = document.getElementById('wheel');
+    const ctx = wheel.getContext('2d');
+    const colors = ['#3b82f6','#60a5fa','#93c5fd','#2563eb','#1d4ed8','#1e40af'];
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        const ownerEmail = 'arpi@gmail.com';
+        if (user.isAnonymous) {
+          isAdmin = false;
+        } else {
+          const userRef = doc(db, 'users', user.email);
+          const userSnap = await getDoc(userRef);
+          if (userSnap.exists()) {
+            const role = userSnap.data().role;
+            isAdmin = (role === 'owner' || role === 'admin');
+          }
+        }
+      }
+
+      if (!isAdmin) {
+        document.getElementById('access-denied').classList.remove('hidden');
+      } else {
+        document.getElementById('access-denied').classList.add('hidden');
+        document.getElementById('spin-content').classList.remove('hidden');
+        await loadParticipants();
+        drawWheel();
+      }
+    });
+
+    async function loadParticipants() {
+      const q = query(collection(db, 'participants'));
+      const snapshot = await getDocs(q);
+      names = snapshot.docs.map(d => d.data().name);
+      
+      document.getElementById('count').textContent = names.length;
+      const listEl = document.getElementById('participants-list');
+      listEl.innerHTML = '';
+      names.forEach(name => {
+        const tag = document.createElement('span');
+        tag.className = 'participant-tag';
+        tag.textContent = name;
+        listEl.appendChild(tag);
+      });
+      
+      if (names.length > 0) drawWheel();
+    }
+
+    function drawWheel() {
+      if (names.length === 0) return;
+      
+      const size = Math.min(window.innerWidth - 60, 300);
+      wheel.width = size;
+      wheel.height = size;
+      const cx = size / 2, cy = size / 2, r = size / 2 - 10;
+      const sliceAngle = (Math.PI * 2) / names.length;
+      
+      ctx.clearRect(0, 0, size, size);
+      ctx.translate(cx, cy);
+      ctx.rotate(currentRotation);
+      ctx.translate(-cx, -cy);
+      
+      names.forEach((name, i) => {
+        const angle = i * sliceAngle;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, angle, angle + sliceAngle);
+        ctx.closePath();
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle + sliceAngle / 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 11px Arial';
+        ctx.textAlign = 'right';
+        ctx.fillText(name.length > 8 ? name.substring(0, 8) + '...' : name, r - 12, 4);
+        ctx.restore();
+      });
+      
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+    }
+
+    function spinWheel() {
+      if (isSpinning || names.length === 0) return;
+      
+      isSpinning = true;
+      const spinBtn = document.getElementById('spin-btn');
+      spinBtn.disabled = true;
+      spinBtn.textContent = '🎡 Memutar...';
+      
+      const winnerIndex = Math.floor(Math.random() * names.length);
+      const sliceAngle = (Math.PI * 2) / names.length;
+      const targetAngle = 2 * Math.PI * 5 + (2 * Math.PI - (winnerIndex * sliceAngle + sliceAngle / 2));
+      
+      const startTime = performance.now();
+      const duration = 4000;
+      const startRotation = currentRotation;
+      
+      function animate(timestamp) {
+        const elapsed = timestamp - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 4);
+        currentRotation = startRotation + targetAngle * easeOut;
+        drawWheel();
+        
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          isSpinning = false;
+          spinBtn.disabled = false;
+          spinBtn.textContent = 'SPIN 🎡';
+          showResult(names[winnerIndex]);
+        }
+      }
+      
+      requestAnimationFrame(animate);
+    }
+
+    function showResult(name) {
+      document.getElementById('result-box').classList.remove('hidden');
+      document.getElementById('winner-name').textContent = name;
+    }
+
+    document.getElementById('spin-btn').addEventListener('click', spinWheel);
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      document.getElementById('result-box').classList.add('hidden');
+    });
+    
+    window.addEventListener('resize', drawWheel);
+  </script>
 </body>
 </html>
